@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garrett Ludescher | M.D. Candidate (Class of 2029) — Portfolio &amp; CV</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & EB Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=EB+Garamond:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-black: #050608;
+      --ivory: #F2EFE8;
+      --parchment: #B9B5AC;
+      --electric-blue-fill: #1E9BFF;
+      --electric-blue-text: #45B8FF;
+      --deep-red-fill: #B3121E;
+      --deep-red-text: #D8323F;
+      --hairline: rgba(255, 255, 255, 0.16);
+      --glass-bg: rgba(10, 12, 16, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-black);
+      color: var(--ivory);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-serif-body {
+      font-family: 'EB Garamond', Georgia, serif;
+    }
+
+    .label-caps {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    /* Readability glow over fluted glass */
+    .text-glow {
+      text-shadow: 0 0 16px rgba(0, 0, 0, 0.95), 0 0 5px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Fixed Dark Academia anatomy-inspired layer + fluted/reeded glass overlay */
+    .academia-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #050608;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Image-backed fluted-glass layer using bg-Main.jpg / bg-Profile.jpg with graceful fallback */
+    .fluted-bg-photo {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .fluted-bg-photo.is-loaded {
+      opacity: 0.52;
+    }
+
+    /* Subtle vintage anatomy plate & radial vignette fallback */
+    .anatomy-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0.28;
+      background:
+        radial-gradient(circle at 72% 24%, rgba(30, 155, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 22% 78%, rgba(179, 18, 30, 0.14), transparent 48%),
+        radial-gradient(ellipse at 50% 45%, rgba(5, 6, 8, 0.15) 0%, rgba(5, 6, 8, 0.88) 78%);
+    }
+
+    /* Vertical reeded / fluted glass ribs with highlight & shadow edges */
+    .fluted-glass-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.055) 0px,
+          rgba(255, 255, 255, 0.015) 3px,
+          rgba(0, 0, 0, 0.28) 12px,
+          rgba(255, 255, 255, 0.03) 26px,
+          rgba(0, 0, 0, 0.34) 34px
+        );
+      backdrop-filter: blur(2.5px);
+      -webkit-backdrop-filter: blur(2.5px);
+    }
+
+    /* Diagonal glass sheen sweep */
+    .glass-sheen {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        118deg,
+        transparent 28%,
+        rgba(69, 184, 255, 0.035) 42%,
+        rgba(242, 239, 232, 0.04) 45%,
+        transparent 58%
+      );
+    }
+
+    /* Smoked-glass card styling with subtle 3D tilt & shine */
+    @keyframes glassTilt {
+      0%, 100% {
+        transform: perspective(1400px) rotateX(1.2deg) rotateY(-1.5deg) translateY(0px);
+      }
+      50% {
+        transform: perspective(1400px) rotateX(-1.0deg) rotateY(1.5deg) translateY(-3px);
+      }
+    }
+
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-bg);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--glass-radius);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -18px 40px rgba(69, 184, 255, 0.06),
+        0 24px 60px rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      animation: glassTilt 10s ease-in-out infinite;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(69, 184, 255, 0.42);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -18px 44px rgba(69, 184, 255, 0.1),
+        0 28px 68px rgba(0, 0, 0, 0.62);
+    }
+
+    /* Subtle shine sweep inside featured cards */
+    @keyframes shineSweep {
+      0% {
+        transform: translateX(-140%) skewX(-20deg);
+      }
+      55%, 100% {
+        transform: translateX(260%) skewX(-20deg);
+      }
+    }
+
+    .glass-card-sheen::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 36%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.11),
+        transparent
+      );
+      animation: shineSweep 7s ease-in-out 1.5s infinite;
+      pointer-events: none;
+    }
+
+    /* Profile cutout fade & gentle float */
+    .pfp-mask {
+      mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    }
+
+    /* Pill chips */
+    .chip-blue {
+      background-color: var(--electric-blue-fill);
+      color: #050608;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chip-blue:hover {
+      background-color: #45B8FF;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(30, 155, 255, 0.28);
+    }
+
+    .chip-red {
+      background-color: var(--deep-red-fill);
+      color: var(--ivory);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chip-red:hover {
+      background-color: #D8323F;
+      transform: translateY(-1px);
+    }
+
+    .chip-ghost {
+      background: rgba(10, 12, 16, 0.55);
+      color: var(--parchment);
+      border: 1px solid var(--hairline);
+      transition: all 0.18s ease;
+    }
+
+    .chip-ghost:hover {
+      color: var(--ivory);
+      border-color: rgba(69, 184, 255, 0.55);
+      background: rgba(30, 155, 255, 0.12);
+    }
+
+    .chip-ghost.active-tab {
+      background-color: var(--electric-blue-fill);
+      color: #050608;
+      border-color: var(--electric-blue-fill);
+      font-weight: 600;
+    }
+
+    .hairline-divider {
+      border-color: var(--hairline);
+    }
+
+    /* Decrypt glyph character styling */
+    .decrypt-char {
+      display: inline-block;
+      transition: color 0.12s ease;
+    }
+
+    .decrypt-char.scrambling {
+      color: #D8323F;
+      font-weight: 600;
+    }
+
+    /* Fanned reel covers in Digital Portfolio */
+    .fanned-reel-stage {
+      position: relative;
+      height: 195px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      perspective: 900px;
+    }
+
+    .reel-card-mini {
+      position: absolute;
+      bottom: 8px;
+      width: 96px;
+      height: 164px;
+      border-radius: 14px;
+      border: 2.5px solid rgba(242, 239, 232, 0.88);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+      transform-origin: bottom center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .reel-card-mini.left {
+      transform: translateX(-54px) rotate(-13deg);
+      z-index: 1;
+    }
+
+    .reel-card-mini.center {
+      transform: translateY(-6px) rotate(0deg);
+      z-index: 3;
+    }
+
+    .reel-card-mini.right {
+      transform: translateX(54px) rotate(13deg);
+      z-index: 2;
+    }
+
+    .glass-card:hover .reel-card-mini.left {
+      transform: translateX(-64px) rotate(-16deg);
+    }
+
+    .glass-card:hover .reel-card-mini.center {
+      transform: translateY(-11px) scale(1.03);
+    }
+
+    .glass-card:hover .reel-card-mini.right {
+      transform: translateX(64px) rotate(16deg);
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+      background: rgba(5, 6, 8, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .glass-card,
+      .glass-card-sheen::after,
+      .fluted-bg-photo,
+      .reel-card-mini {
+        animation: none !important;
+        transition: none !important;
+      }
+      .glass-card {
+        transform: none !important;
+      }
+      .glass-card-sheen::after {
+        display: none !important;
+      }
+      .chip-blue,
+      .chip-red,
+      .chip-ghost,
+      .decrypt-char {
+        transition: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Print / Save CV styles */
+    @media print {
+      @page {
+        margin: 0.55in;
+        size: letter;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #111317 !important;
+        font-size: 11.5pt !important;
+        line-height: 1.42 !important;
+      }
+
+      .academia-backdrop,
+      .fluted-glass-overlay,
+      .glass-sheen,
+      .no-print,
+      .glass-card-sheen::after {
+        display: none !important;
+      }
+
+      .text-glow {
+        text-shadow: none !important;
+      }
+
+      .glass-card {
+        background: #ffffff !important;
+        color: #111317 !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        animation: none !important;
+        transform: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 14pt !important;
+        padding: 14pt !important;
+      }
+
+      .cv-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h1, h2, h3, h4, p, span, li, a {
+        color: #111317 !important;
+        text-shadow: none !important;
+      }
+
+      .print-accent {
+        color: #0f4c81 !important;
+        font-weight: 600 !important;
+      }
+
+      .print-red-accent {
+        color: #8b1e24 !important;
+        font-weight: 600 !important;
+      }
+
+      .hairline-divider {
+        border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-[#1E9BFF] selection:text-[#050608]">
+  <!-- Fixed Dark Academia Fluted Glass & Subtle Anatomy Backdrop -->
+  <div class="academia-backdrop" aria-hidden="true">
+    <!-- Optional fluted-glass background image layer with automatic fallback if external file isn't present -->
+    <div id="flutedBgPhoto" class="fluted-bg-photo"></div>
+
+    <div class="anatomy-layer">
+      <!-- Subtle Victorian-inspired anatomical silhouette SVG (low-opacity texture only) -->
+      <svg
+        viewBox="0 0 900 1200"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-full h-full object-cover opacity-35"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <!-- Cranial & neurovascular contour lines -->
+        <ellipse cx="640" cy="250" rx="135" ry="165" stroke="#F2EFE8" stroke-width="1.2" stroke-dasharray="6 6" />
+        <path
+          d="M640 115 C575 115 530 165 530 235 C530 285 558 320 592 342 L592 415 L688 415 L688 342 C722 320 750 285 750 235 C750 165 705 115 640 115 Z"
+          stroke="#45B8FF"
+          stroke-width="1.1"
+          opacity="0.65"
+        />
+        <!-- Neural / vascular branches -->
+        <path
+          d="M640 155 C610 185 595 225 605 275 M640 155 C670 185 685 225 675 275 M640 140 L640 315 M575 220 C605 230 625 245 640 265 M705 220 C675 230 655 245 640 265"
+          stroke="#F2EFE8"
+          stroke-width="0.9"
+        />
+        <!-- Thoracic / spinal axis lines -->
+        <line x1="640" y1="415" x2="640" y2="980" stroke="#F2EFE8" stroke-width="1" stroke-dasharray="3 5" />
+        <path
+          d="M555 470 Q640 445 725 470 M545 520 Q640 495 735 520 M555 570 Q640 545 725 570 M570 620 Q640 600 710 620"
+          stroke="#F2EFE8"
+          stroke-width="0.9"
+          opacity="0.7"
+        />
+        <!-- Subtle coordinate crosshairs -->
+        <circle cx="640" cy="245" r="42" stroke="#45B8FF" stroke-width="0.8" opacity="0.55" />
+        <line x1="585" y1="245" x2="695" y2="245" stroke="#45B8FF" stroke-width="0.7" opacity="0.45" />
+      </svg>
+    </div>
+  </div>
+  <div class="fluted-glass-overlay" aria-hidden="true"></div>
+  <div class="glass-sheen" aria-hidden="true"></div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b hairline-divider bg-[#050608]/75 backdrop-blur-xl no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#1E9BFF] shadow-[0_0_12px_rgba(30,155,255,0.85)]"></span>
+        <span class="label-caps text-xs sm:text-sm text-[#F2EFE8] group-hover:text-[#45B8FF] transition-colors">
+          Garrett Ludescher · M.D. &#39;29
+        </span>
+      </a>
+
+      <nav aria-label="Primary sections" class="hidden md:flex items-center gap-5 text-sm">
+        <a href="#education" class="text-[#B9B5AC] hover:text-[#45B8FF] transition-colors">Education</a>
+        <a href="#shadowing" class="text-[#B9B5AC] hover:text-[#45B8FF] transition-colors">Shadowing</a>
+        <a href="#research" class="text-[#B9B5AC] hover:text-[#45B8FF] transition-colors">Research</a>
+        <a href="#experience" class="text-[#B9B5AC] hover:text-[#45B8FF] transition-colors">Experience</a>
+        <a href="#portfolio" class="text-[#B9B5AC] hover:text-[#45B8FF] transition-colors">Digital Portfolio</a>
+        <a href="#leadership" class="text-[#B9B5AC] hover:text-[#45B8FF] transition-colors">Leadership &amp; Awards</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          id="replayDecryptBtn"
+          title="Replay decrypt animation on headings"
+          class="chip-ghost label-caps text-[11px] px-3 py-2 rounded-full cursor-pointer"
+        >
+          Decrypt
+        </button>
+        <button
+          type="button"
+          id="printCvBtn"
+          class="chip-blue label-caps text-[11px] sm:text-xs font-semibold px-4 py-2 rounded-full cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>Print / Save CV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20 space-y-10 sm:space-y-14">
+
+    <!-- 1. HERO / HEADER -->
+    <section aria-label="Introduction and Contact" class="glass-card glass-card-sheen p-6 sm:p-10 lg:p-12">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
+        <div class="space-y-4 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="chip-blue label-caps text-xs px-3.5 py-1.5 rounded-full font-semibold">
+              Curriculum Vitae &amp; Portfolio
+            </span>
+            <span class="label-caps text-xs px-3.5 py-1.5 rounded-full border hairline-divider text-[#45B8FF] bg-[#050608]/50 print-accent">
+              M.D. Candidate · Class of 2029
+            </span>
+          </div>
+
+          <h1
+            id="heroTitle"
+            data-decrypt="Garrett Ludescher"
+            class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.005em] text-[#F2EFE8] text-glow"
+          >
+            Garrett Ludescher
+          </h1>
+
+          <p class="font-display italic text-2xl sm:text-3xl text-[#45B8FF] text-glow print-accent">
+            M.D. Candidate (Class of 2029) — Drexel University College of Medicine
+          </p>
+
+          <p class="text-[#B9B5AC] text-lg sm:text-xl leading-relaxed">
+            B.S. in <span class="text-[#F2EFE8] font-medium">Cell and Molecular Neuroscience</span> from
+            <span class="text-[#F2EFE8] font-medium">Florida State University</span>. Focused on emergency medicine,
+            orthopedic &amp; musculoskeletal care, opioid use disorder &amp; analgesic trend research, ECG reliability,
+            and clinical skills education.
+          </p>
+
+          <!-- Contact Strip -->
+          <div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-base sm:text-lg">
+            <a
+              href="mailto:gjl48@drexel.edu"
+              class="inline-flex items-center gap-2 text-[#F2EFE8] hover:text-[#45B8FF] transition-colors group"
+            >
+              <svg class="w-4 h-4 text-[#45B8FF] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span class="underline decoration-[#45B8FF]/50 group-hover:decoration-[#45B8FF]">gjl48@drexel.edu</span>
+            </a>
+
+            <button
+              type="button"
+              id="copyEmailBtn"
+              class="no-print label-caps text-[11px] px-2.5 py-1 rounded-full border hairline-divider text-[#B9B5AC] hover:text-[#F2EFE8] hover:border-[#45B8FF] transition-colors cursor-pointer"
+            >
+              Copy Email
+            </button>
+
+            <a
+              href="tel:+18138308593"
+              class="inline-flex items-center gap-2 text-[#F2EFE8] hover:text-[#45B8FF] transition-colors"
+            >
+              <svg class="w-4 h-4 text-[#45B8FF] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>(813) 830 8593</span>
+            </a>
+
+            <span id="copyFeedback" class="text-sm text-[#45B8FF] font-medium h-5" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Quick Snapshot Card + Optional Cutout Portrait with Fallback -->
+        <div class="lg:w-80 shrink-0 rounded-3xl border hairline-divider bg-[#050608]/55 p-5 sm:p-6 space-y-4">
+          <div id="pfpPortraitWrap" class="hidden flex-col items-center text-center pb-3 border-b hairline-divider">
+            <img
+              id="pfpCutoutImg"
+              src="pfp-cutout.png"
+              alt="Garrett Ludescher clinical profile emblem"
+              class="w-28 h-28 object-cover rounded-2xl pfp-mask border border-white/15 bg-[#050608]/60"
+            />
+          </div>
+          <div class="flex items-center justify-between border-b hairline-divider pb-2.5">
+            <span class="label-caps text-xs text-[#45B8FF] print-accent">Academic &amp; Clinical Snapshot</span>
+            <span class="w-2 h-2 rounded-full bg-[#1E9BFF]"></span>
+          </div>
+          <dl class="space-y-3 text-sm sm:text-base">
+            <div class="flex justify-between gap-2">
+              <dt class="text-[#B9B5AC]">Medical School</dt>
+              <dd class="text-[#F2EFE8] font-medium text-right">Drexel COM (&#39;29)</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-[#B9B5AC]">Undergraduate</dt>
+              <dd class="text-[#F2EFE8] font-medium text-right">FSU Neuroscience</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-[#B9B5AC]">Clinical Hours</dt>
+              <dd class="text-[#45B8FF] font-semibold text-right print-accent">2,800+ Logged</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-[#B9B5AC]">Fellowships</dt>
+              <dd class="text-[#F2EFE8] font-medium text-right">Rothman &amp; MSSRF</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-[#B9B5AC]">Digital Builds</dt>
+              <dd class="text-[#45B8FF] font-semibold text-right print-accent">Anki Add-ons &amp; Reels</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Quick Navigation Pill Chips -->
+      <div class="mt-8 pt-6 border-t hairline-divider no-print">
+        <p class="label-caps text-xs text-[#B9B5AC] mb-3">Jump to Section</p>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="#education" class="chip-blue label-caps text-xs font-semibold px-4 py-2 rounded-full">
+            Education
+          </a>
+          <a href="#shadowing" class="chip-blue label-caps text-xs font-semibold px-4 py-2 rounded-full">
+            Shadowing &amp; Clinical
+          </a>
+          <a href="#research" class="chip-blue label-caps text-xs font-semibold px-4 py-2 rounded-full">
+            Research
+          </a>
+          <a href="#experience" class="chip-blue label-caps text-xs font-semibold px-4 py-2 rounded-full">
+            Experience
+          </a>
+          <a href="#portfolio" class="chip-red label-caps text-xs font-semibold px-4 py-2 rounded-full">
+            Digital Portfolio &amp; Anki
+          </a>
+          <a href="#leadership" class="chip-blue label-caps text-xs font-semibold px-4 py-2 rounded-full">
+            Leadership &amp; Awards
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Filter & Search Controls (for recruiters, faculty, or fellowship directors) -->
+    <section aria-label="Filter and search curriculum vitae" class="glass-card p-5 sm:p-7 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <span class="label-caps text-xs text-[#45B8FF]">Interactive CV Explorer</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#F2EFE8] text-glow mt-0.5">
+            Filter by Category or Search Keywords
+          </h2>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-80">
+          <input
+            type="search"
+            id="cvSearchInput"
+            placeholder="Search (e.g., Anki, TriNetX, Mayo, Scribe, ECG)..."
+            aria-label="Search CV entries"
+            class="w-full rounded-full bg-[#050608]/75 border border-white/20 focus:border-[#1E9BFF] focus:outline-none px-4 py-2.5 pr-10 text-sm sm:text-base text-[#F2EFE8] placeholder-[#B9B5AC]/70 transition-colors"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#B9B5AC] hover:text-[#F2EFE8] text-xs label-caps cursor-pointer"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="mt-5 flex flex-wrap items-center gap-2" role="tablist" aria-label="CV Categories">
+        <button type="button" role="tab" aria-selected="true" data-filter="all" class="chip-ghost active-tab label-caps text-xs px-4 py-2 rounded-full cursor-pointer">
+          All Sections
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="education" class="chip-ghost label-caps text-xs px-4 py-2 rounded-full cursor-pointer">
+          Education
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="shadowing" class="chip-ghost label-caps text-xs px-4 py-2 rounded-full cursor-pointer">
+          Shadowing
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="research" class="chip-ghost label-caps text-xs px-4 py-2 rounded-full cursor-pointer">
+          Research &amp; Presentations
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="experience" class="chip-ghost label-caps text-xs px-4 py-2 rounded-full cursor-pointer">
+          Clinical &amp; Work Experience
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="portfolio" class="chip-ghost label-caps text-xs px-4 py-2 rounded-full cursor-pointer">
+          Digital Portfolio &amp; Anki
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="leadership" class="chip-ghost label-caps text-xs px-4 py-2 rounded-full cursor-pointer">
+          Leadership, Volunteering, Awards &amp; Certs
+        </button>
+      </div>
+
+      <div id="filterStatusBar" class="mt-4 pt-3 border-t hairline-divider flex flex-wrap items-center justify-between gap-2 text-sm text-[#B9B5AC]">
+        <span id="filterSummaryText">Showing all CV sections</span>
+        <button type="button" id="resetAllFiltersBtn" class="hidden text-[#45B8FF] hover:underline label-caps text-xs cursor-pointer">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Empty State Message when filter/search returns 0 results -->
+    <div id="emptyFilterState" class="hidden glass-card p-8 text-center space-y-3">
+      <span class="label-caps text-xs text-[#D8323F]">No Matching Entries</span>
+      <p class="font-display text-2xl text-[#F2EFE8]">No CV records matched your current filter or search term.</p>
+      <p class="text-[#B9B5AC] text-base">Try clearing your search query or switching back to All Sections.</p>
+      <div class="pt-2">
+        <button type="button" id="emptyResetBtn" class="chip-blue label-caps text-xs font-semibold px-5 py-2.5 rounded-full cursor-pointer">
+          Show All Sections
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. EDUCATION -->
+    <section id="education" data-category="education" data-bg-img="bg-Profile.jpg" class="cv-section glass-card p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b hairline-divider pb-4">
+        <div>
+          <span class="label-caps text-xs text-[#45B8FF] print-accent">Academic Foundation</span>
+          <h2
+            data-decrypt="Education"
+            class="cv-heading font-display font-bold text-3xl sm:text-5xl text-[#F2EFE8] text-glow mt-1"
+          >
+            Education
+          </h2>
+        </div>
+        <span class="label-caps text-xs text-[#B9B5AC]">M.D. &amp; B.S. Degrees</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Drexel -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="label-caps text-[11px] text-[#45B8FF] print-accent">Philadelphia, PA</span>
+              <span class="text-sm text-[#B9B5AC] font-medium">August 2025 – Present</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#F2EFE8] leading-snug">
+              Drexel University College of Medicine
+            </h3>
+            <p class="text-lg text-[#F2EFE8]/95 font-medium">
+              Doctor of Medicine (M.D.), Class of 2029
+            </p>
+          </div>
+          <p class="text-sm sm:text-base text-[#B9B5AC] pt-2 border-t hairline-divider">
+            Medical student leadership in the Clinical Skills Interest Group and active clinical/translational research across emergency medicine, orthopedics, and ECG diagnostics.
+          </p>
+        </article>
+
+        <!-- FSU -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="label-caps text-[11px] text-[#45B8FF] print-accent">Tallahassee, FL</span>
+              <span class="text-sm text-[#B9B5AC] font-medium">August 2020 – May 2024</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#F2EFE8] leading-snug">
+              Florida State University
+            </h3>
+            <p class="text-lg text-[#F2EFE8]/95 font-medium">
+              B.S. Cell and Molecular Neuroscience
+            </p>
+          </div>
+          <p class="text-sm sm:text-base text-[#B9B5AC] pt-2 border-t hairline-divider">
+            Neuroscience undergraduate training paired with cognitive neuroimaging research (TMS/fMRI), Organic Chemistry 2 lab instruction, fraternity leadership, and high-volume ED scribing.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. CLINICAL SHADOWING -->
+    <section id="shadowing" data-category="shadowing" data-bg-img="bg-Menu.jpg" class="cv-section glass-card p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b hairline-divider pb-4">
+        <div>
+          <span class="label-caps text-xs text-[#45B8FF] print-accent">Professional Development</span>
+          <h2
+            data-decrypt="Clinical Shadowing"
+            class="cv-heading font-display font-bold text-3xl sm:text-5xl text-[#F2EFE8] text-glow mt-1"
+          >
+            Clinical Shadowing
+          </h2>
+        </div>
+        <span class="label-caps text-xs text-[#45B8FF] print-accent">110 Total Shadowing Hours</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Penn Presbyterian ED -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="label-caps text-[11px] text-[#45B8FF] print-accent">Philadelphia, PA</span>
+            <span class="text-sm text-[#B9B5AC]">December 2025</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">
+            Penn Presbyterian Emergency Department
+          </h3>
+          <div class="pt-1 space-y-1.5 text-base text-[#F2EFE8]/90">
+            <div class="flex justify-between items-baseline border-b hairline-divider pb-2">
+              <span>Dr. Angela Cai</span>
+              <span class="text-sm text-[#45B8FF] font-semibold print-accent">8 hours</span>
+            </div>
+            <p class="text-sm sm:text-base text-[#B9B5AC] pt-1">
+              Observed acute emergency evaluation, triage prioritization, and ED clinical decision-making in Philadelphia.
+            </p>
+          </div>
+        </article>
+
+        <!-- Mayo Clinic ED -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="label-caps text-[11px] text-[#45B8FF] print-accent">Jacksonville, FL</span>
+            <span class="text-sm text-[#B9B5AC]">July 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">
+            Mayo Clinic Emergency Department
+          </h3>
+          <div class="pt-1 space-y-1.5 text-base text-[#F2EFE8]/90">
+            <div class="flex justify-between items-baseline border-b hairline-divider pb-2">
+              <span>Dr. Michael Mohseni</span>
+              <span class="text-sm text-[#45B8FF] font-semibold print-accent">30 hours</span>
+            </div>
+            <p class="text-sm sm:text-base text-[#B9B5AC] pt-1">
+              Substantial emergency department observation focused on acute presentations, diagnostics, and multidisciplinary care.
+            </p>
+          </div>
+        </article>
+
+        <!-- Rothman Orthopedics -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="label-caps text-[11px] text-[#45B8FF] print-accent">Bryn Mawr, PA</span>
+            <span class="text-sm text-[#B9B5AC]">June 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">
+            Rothman Orthopedics
+          </h3>
+          <ul class="space-y-2 text-sm sm:text-base text-[#F2EFE8]/90 pt-1">
+            <li class="flex justify-between gap-2 border-b hairline-divider pb-1.5">
+              <span>Various Orthopedic Surgeons (Operating Room)</span>
+              <span class="text-[#45B8FF] font-semibold shrink-0 print-accent">32 hours</span>
+            </li>
+            <li class="flex justify-between gap-2 border-b hairline-divider pb-1.5">
+              <span>Dr. Philip Koheler (Clinic)</span>
+              <span class="text-[#45B8FF] font-semibold shrink-0 print-accent">16 hours</span>
+            </li>
+            <li class="flex justify-between gap-2 border-b hairline-divider pb-1.5">
+              <span>Dr. Steven Stolzenberg (Procedures, Clinic)</span>
+              <span class="text-[#45B8FF] font-semibold shrink-0 print-accent">16 hours</span>
+            </li>
+            <li class="flex justify-between gap-2">
+              <span>Dr. Saloni Sharma (Clinic)</span>
+              <span class="text-[#45B8FF] font-semibold shrink-0 print-accent">8 hours</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. RESEARCH & PRESENTATIONS -->
+    <section id="research" data-category="research" data-bg-img="bg-Loans.jpg" class="cv-section glass-card p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b hairline-divider pb-4">
+        <div>
+          <span class="label-caps text-xs text-[#45B8FF] print-accent">Fellowships, Studies &amp; Posters</span>
+          <h2
+            data-decrypt="Research & Presentations"
+            class="cv-heading font-display font-bold text-3xl sm:text-5xl text-[#F2EFE8] text-glow mt-1"
+          >
+            Research &amp; Presentations
+          </h2>
+        </div>
+        <span class="label-caps text-xs text-[#B9B5AC]">4 Active &amp; Completed Initiatives</span>
+      </div>
+
+      <div class="space-y-5">
+        <!-- 1. Rothman Opioid Foundation Research Fellowship -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div>
+              <span class="label-caps text-[11px] text-[#45B8FF] print-accent">Rothman Orthopaedics · Philadelphia, PA</span>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8] mt-0.5">
+                Rothman Opioid Foundation Research Fellowship — Research Fellow
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="chip-blue label-caps text-[11px] font-semibold px-3 py-1 rounded-full">$1,500 Paid Fellow</span>
+              <span class="text-sm text-[#B9B5AC]">June 2026 – July 2026</span>
+            </div>
+          </div>
+          <p class="text-base text-[#F2EFE8]/95">
+            <strong class="text-[#45B8FF] font-semibold print-accent">Research Analysis Title:</strong>
+            &ldquo;Factors That Affect Initiation of Medication for Opioid Use Disorder After Overdose.&rdquo;
+            <span class="inline-block ml-1 label-caps text-[11px] text-[#D8323F] print-red-accent">[Systematic Review Pending]</span>
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Participated in a paid ($1,500) educational and research program designed to expose students to the Opioid Crisis.</li>
+            <li>Developed research plans and collaborated with physicians and fellow researchers to write a research analysis.</li>
+            <li>Completed clinical observation alongside musculoskeletal, orthopedic, and/or pain management care.</li>
+          </ul>
+        </article>
+
+        <!-- 2. Medical Student Summer Research Fellowship (MSSRF) -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div>
+              <span class="label-caps text-[11px] text-[#45B8FF] print-accent">Drexel University College of Medicine · Philadelphia, PA</span>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8] mt-0.5">
+                Medical Student Summer Research Fellowship (MSSRF) — Research Fellow
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="chip-blue label-caps text-[11px] font-semibold px-3 py-1 rounded-full">$2,500 Paid Fellow</span>
+              <span class="text-sm text-[#B9B5AC]">June 2026 – July 2026</span>
+            </div>
+          </div>
+          <p class="text-base text-[#F2EFE8]/95">
+            <strong class="text-[#45B8FF] font-semibold print-accent">Project Title:</strong>
+            &ldquo;Trends in sedative, opioid and non-opioid analgesic use for pediatric emergency department fracture and dislocation reductions, 2016–2025.&rdquo;
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Completed a paid ($2,500) medical student research fellowship conducting a retrospective cohort TriNetX study to perform trend analysis of medication use for joint and fracture reductions in the ED.</li>
+            <li>Partnered with Emergency Medicine physician Dr. Adam Sigal and Family Medicine physician Dr. Michelle Naps.</li>
+            <li>Presented findings at <span class="text-[#F2EFE8] font-medium">Drexel&rsquo;s Discovery Day 2026</span>.</li>
+          </ul>
+        </article>
+
+        <!-- 3. Philadelphia Orthopedic Research Forum -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div>
+              <span class="label-caps text-[11px] text-[#45B8FF] print-accent">Philadelphia, PA · Poster Presentation</span>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8] mt-0.5">
+                Philadelphia Orthopedic Research Forum
+              </h3>
+            </div>
+            <span class="text-sm text-[#B9B5AC]">November 2026</span>
+          </div>
+          <p class="text-base text-[#F2EFE8]/95">
+            <strong class="text-[#45B8FF] font-semibold print-accent">Poster Presentation:</strong>
+            &ldquo;Declining Opioid Exposure During Pediatric ED Closed Reduction of Fractures and Dislocations, 2016–2025.&rdquo;
+          </p>
+        </article>
+
+        <!-- 4. Tower Health – Reading Hospital -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div>
+              <span class="label-caps text-[11px] text-[#45B8FF] print-accent">Tower Health – Reading Hospital · West Reading, PA</span>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8] mt-0.5">
+                Student Researcher — AliveCor 12L ECG in the Emergency Department
+              </h3>
+            </div>
+            <span class="text-sm text-[#45B8FF] font-medium print-accent">January 2026 – Present</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Investigating the efficacy and reliability of AliveCor 12L ECG in the Emergency Department.</li>
+            <li>Authored research protocol and informed consent form; collects ECG reports from AliveCor 12L in the ED.</li>
+            <li>IRB approved and awaiting legal team sign-off.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. CLINICAL & WORK EXPERIENCE -->
+    <section id="experience" data-category="experience" data-bg-img="bg-Sponsors.jpg" class="cv-section glass-card p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b hairline-divider pb-4">
+        <div>
+          <span class="label-caps text-xs text-[#45B8FF] print-accent">Clinical Roles, Teaching &amp; Labs</span>
+          <h2
+            data-decrypt="Clinical & Work Experience"
+            class="cv-heading font-display font-bold text-3xl sm:text-5xl text-[#F2EFE8] text-glow mt-1"
+          >
+            Clinical &amp; Work Experience
+          </h2>
+        </div>
+        <span class="label-caps text-xs text-[#B9B5AC]">8 Roles · 2021 – Present</span>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Clinical Skills Interest Group -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">Clinical Skills Interest Group</h3>
+              <p class="text-base text-[#45B8FF] font-medium print-accent">Co-President · Drexel University College of Medicine, Philadelphia, PA</p>
+            </div>
+            <span class="text-sm text-[#B9B5AC]">April 2026 – Present</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Organize and lead events teaching hands-on clinical skills to medical students.</li>
+            <li>Coordinate with attending and resident physicians to host instructor-led clinics.</li>
+          </ul>
+        </article>
+
+        <!-- Patients First Urgent Care -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">Patients First Urgent Care</h3>
+              <p class="text-base text-[#45B8FF] font-medium print-accent">Certified Medical Assistant (Full-Time, Paid · 1,100 hours) · Tallahassee, FL</p>
+            </div>
+            <span class="text-sm text-[#B9B5AC]">January 2025 – July 2025</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Triaged patients, gathered vitals, performed venipuncture and point-of-care tests, and administered injectable and oral medications.</li>
+            <li>Assisted in urgent care procedures, communicated test results to patients by phone, and performed Federal and Non-Federal Drug and Alcohol Tests.</li>
+            <li>Experienced with <span class="text-[#F2EFE8]">Experity EMR</span>.</li>
+          </ul>
+        </article>
+
+        <!-- Dermatology Associates Tallahassee -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">Dermatology Associates Tallahassee</h3>
+              <p class="text-base text-[#45B8FF] font-medium print-accent">Clinical Assisting Student, DRAPS (Full-Time, Paid · 900 hours) · Tallahassee, FL</p>
+            </div>
+            <span class="text-sm text-[#B9B5AC]">April 2024 – January 2025</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Assisted physicians across all aspects of office visits, handled clerical workflows, and served as clinical scribe during visits.</li>
+            <li>Directly responsible for local patient numbing prior to surgical procedures or biopsies; assisted in surgical procedures and post-excision suturing.</li>
+            <li>Discussed patient cases and research projects with physicians and residents; experienced with <span class="text-[#F2EFE8]">ModMed EMA</span> medical health records.</li>
+          </ul>
+        </article>
+
+        <!-- FSU Department of Psychology -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">Florida State University — Department of Psychology</h3>
+              <p class="text-base text-[#45B8FF] font-medium print-accent">Undergraduate Research Assistant · Tallahassee, FL</p>
+            </div>
+            <span class="text-sm text-[#B9B5AC]">October 2023 – May 2024</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Administered Transcranial Magnetic Stimulation (TMS) and assisted with functional Magnetic Resonance Imaging (fMRI) scans for study participants while safeguarding comfort and safety.</li>
+            <li>Collected and analyzed data using <span class="text-[#F2EFE8]">SPSS</span>, investigating spatial and temporal human brain dynamics supporting cognition—especially the hippocampus and memory.</li>
+          </ul>
+        </article>
+
+        <!-- FSU Department of Chemistry -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">Florida State University — Department of Chemistry</h3>
+              <p class="text-base text-[#45B8FF] font-medium print-accent">Organic Chemistry 2 Lab Teaching Assistant (Part-Time, Paid) · Tallahassee, FL</p>
+            </div>
+            <span class="text-sm text-[#B9B5AC]">October 2023 – May 2024</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Explained and supervised Organic Chemistry 2 laboratory experiments, teaching core concepts and guiding students one-on-one.</li>
+            <li>Maintained a safe, structured, and instructive lab environment.</li>
+          </ul>
+        </article>
+
+        <!-- Tallahassee Memorial Hospital (ED Scribe) -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">Tallahassee Memorial Hospital</h3>
+              <p class="text-base text-[#45B8FF] font-medium print-accent">Emergency Department Scribe (Part-Time, Paid · 800 hours) · Tallahassee, FL</p>
+            </div>
+            <span class="text-sm text-[#B9B5AC]">June 2022 – October 2023</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Completed comprehensive patient charts for physicians in the Level 2 Trauma Center Bixler Emergency Department (800 hours), assisting with non-clinical duties and discharge protocol discussions to maximize physician-patient time.</li>
+            <li>Experienced with <span class="text-[#F2EFE8]">Citrix LaunchPoint</span> EMR and <span class="text-[#F2EFE8]">FirstNet</span> EHR.</li>
+          </ul>
+        </article>
+
+        <!-- Mayo Clinic (Clinical Research Intern) -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">Mayo Clinic</h3>
+              <p class="text-base text-[#45B8FF] font-medium print-accent">Clinical Research Intern · Jacksonville, FL</p>
+            </div>
+            <span class="text-sm text-[#B9B5AC]">June 2021 – August 2021</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Collaborated with clinical oncology research team on Stage IB Grade 3 Endometrial Carcinoma treated with Vaginal Cuff Brachytherapy and Whole Pelvic Radiation Therapy.</li>
+            <li>Analyzed clinical outcomes of Small Cell Carcinoma patients across Mayo Clinic sites (Arizona, Florida, Minnesota) under Dr. Katherine Tzou and Dr. Timothy Malouff.</li>
+            <li>Experienced with IRB workflows, <span class="text-[#F2EFE8]">Epic</span> EHR, and <span class="text-[#F2EFE8]">ARIA</span> Oncology Information System.</li>
+          </ul>
+        </article>
+
+        <!-- University Housing - Azalea Hall -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-[#F2EFE8]">University Housing — Azalea Hall</h3>
+              <p class="text-base text-[#45B8FF] font-medium print-accent">Resident Assistant (Part-Time, Paid) · Tallahassee, FL</p>
+            </div>
+            <span class="text-sm text-[#B9B5AC]">August 2021 – May 2022</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#B9B5AC]">
+            <li>Supported approximately 50 undergraduate residents alongside professional and graduate housing staff.</li>
+            <li>Organized community events, mentored first-year students, and modeled academic and social leadership.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5B. DIGITAL PORTFOLIO: MEDICAL CONTENT, REELS & ANKI ADD-ONS -->
+    <section id="portfolio" data-category="portfolio" data-bg-img="bg-Menu.jpg" class="cv-section glass-card p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b hairline-divider pb-5">
+        <div>
+          <span class="label-caps text-xs text-[#D8323F] print-red-accent">Creative Media, Study Software &amp; Builds</span>
+          <h2
+            data-decrypt="Digital Portfolio & Anki Add-ons"
+            class="cv-heading font-display font-bold text-3xl sm:text-5xl text-[#F2EFE8] text-glow mt-1"
+          >
+            Digital Portfolio &amp; Anki Add-ons
+          </h2>
+          <p class="text-base sm:text-lg text-[#B9B5AC] mt-1.5 max-w-3xl">
+            Original medical education reels, motion data graphics, custom Anki Desktop add-ons, and local Python study tools.
+          </p>
+        </div>
+
+        <!-- Portfolio Management Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5 no-print shrink-0">
+          <button
+            type="button"
+            id="openAddPortfolioModalBtn"
+            class="chip-blue label-caps text-xs font-semibold px-4 py-2.5 rounded-full cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add Project / Post</span>
+          </button>
+
+          <button
+            type="button"
+            id="exportPortfolioConfigBtn"
+            title="Copy your portfolio items array so you can paste it permanently into index.html"
+            class="chip-ghost label-caps text-xs px-3.5 py-2.5 rounded-full cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-[#45B8FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>Copy Config</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-category Filter Bar inside Digital Portfolio -->
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Digital Portfolio items">
+          <button type="button" data-portfolio-filter="all" class="portfolio-subtab chip-ghost active-tab label-caps text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
+            All Builds (4)
+          </button>
+          <button type="button" data-portfolio-filter="anki" class="portfolio-subtab chip-ghost label-caps text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
+            Anki Add-ons
+          </button>
+          <button type="button" data-portfolio-filter="content" class="portfolio-subtab chip-ghost label-caps text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
+            Medical Content &amp; Reels
+          </button>
+          <button type="button" data-portfolio-filter="tools" class="portfolio-subtab chip-ghost label-caps text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
+            Code &amp; Study Tools
+          </button>
+        </div>
+        <span id="portfolioActionFeedback" class="text-xs sm:text-sm text-[#45B8FF] font-medium" role="status" aria-live="polite"></span>
+      </div>
+
+      <!-- Dynamic Grid of Digital Portfolio Items -->
+      <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically from DEFAULT_PORTFOLIO_ITEMS + localStorage -->
+      </div>
+    </section>
+
+    <!-- 6. LEADERSHIP, VOLUNTEERING, AWARDS & CERTIFICATIONS -->
+    <section id="leadership" data-category="leadership" data-bg-img="bg-Disclaimer.jpg" class="cv-section glass-card p-6 sm:p-9 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b hairline-divider pb-4">
+        <div>
+          <span class="label-caps text-xs text-[#45B8FF] print-accent">Service, Recognition &amp; Credentials</span>
+          <h2
+            data-decrypt="Leadership, Volunteering, Awards & Certifications"
+            class="cv-heading font-display font-bold text-3xl sm:text-5xl text-[#F2EFE8] text-glow mt-1"
+          >
+            Leadership, Volunteering, Awards &amp; Certifications
+          </h2>
+        </div>
+      </div>
+
+      <!-- Leadership & Community Involvement -->
+      <div class="space-y-4">
+        <h3 class="label-caps text-xs sm:text-sm text-[#45B8FF] print-accent">Leadership &amp; Community Involvement</h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Phi Delta Epsilon -->
+          <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 sm:p-6 space-y-2.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 class="font-display font-bold text-2xl text-[#F2EFE8]">Phi Delta Epsilon International Medical Fraternity</h4>
+              <span class="text-sm text-[#B9B5AC]">Oct 2021 – May 2024 · Tallahassee, FL</span>
+            </div>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-[#B9B5AC]">
+              <li><span class="text-[#F2EFE8] font-medium">President (Dec 2022 – Dec 2023):</span> Presided over chapter and officer meetings, set agendas, served as official chapter representative, appointed/disbanded committees with officers, prepared members for medical school, and strengthened retention and community.</li>
+              <li><span class="text-[#F2EFE8] font-medium">Stand For the Kids Chair (Aug 2021 – May 2022):</span> Raised funds and awareness for childhood illness and Children&rsquo;s Miracle Network Hospitals alongside the VP of Finance and Finance Chair.</li>
+              <li><span class="text-[#F2EFE8] font-medium">Member &amp; Finance Committee (Oct 2021 – May 2024):</span> Active member of the medical/premedical fraternity and Finance Committee.</li>
+            </ul>
+          </article>
+
+          <!-- Dance Marathon at FSU + Volunteering -->
+          <div class="space-y-5">
+            <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 space-y-2">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-display font-bold text-xl sm:text-2xl text-[#F2EFE8]">Dance Marathon at FSU — Delegate</h4>
+                <span class="text-sm text-[#B9B5AC]">May 2022 – Aug 2022 · Tallahassee, FL</span>
+              </div>
+              <p class="text-sm sm:text-base text-[#B9B5AC]">
+                Coordinated fundraising and events and communicated with the Dance Marathon Team and Miracle Families.
+                <span class="text-[#45B8FF] font-semibold print-accent">Phi Delta Epsilon raised $9,150 and Garrett personally raised $2,000—both all-time records.</span>
+              </p>
+            </article>
+
+            <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 space-y-2">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-display font-bold text-xl sm:text-2xl text-[#F2EFE8]">Kearney Center — Volunteer</h4>
+                <span class="text-sm text-[#B9B5AC]">July 2023 – Dec 2023 · Tallahassee, FL</span>
+              </div>
+              <p class="text-sm sm:text-base text-[#B9B5AC]">
+                Assisted Kearney Center staff during designated mealtimes, meal prep, and cleanup while providing compassionate support (TLC) to service guests.
+              </p>
+            </article>
+
+            <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/45 p-5 space-y-2">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-display font-bold text-xl sm:text-2xl text-[#F2EFE8]">Tallahassee Memorial Hospital — ED Volunteer</h4>
+                <span class="text-sm text-[#B9B5AC]">May 2023 – Aug 2023 · Tallahassee, FL</span>
+              </div>
+              <p class="text-sm sm:text-base text-[#B9B5AC]">
+                Committed to one 4-hour shift per week in the Emergency Department, restocking supply carts, assisting with simple patient needs, and transporting items as needed.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Awards & Certifications Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <!-- Academic Awards -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/55 p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="label-caps text-xs sm:text-sm text-[#45B8FF] print-accent">Academic Awards</h3>
+            <span class="chip-blue label-caps text-[10px] font-semibold px-2.5 py-0.5 rounded-full">Honors</span>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-[#F2EFE8]/95">
+            <li class="border-b hairline-divider pb-2">
+              <span class="font-semibold text-[#F2EFE8]">President&rsquo;s List</span>
+              <span class="block text-sm text-[#B9B5AC]">4.0 Semester GPA · Fall 2023</span>
+            </li>
+            <li class="border-b hairline-divider pb-2">
+              <span class="font-semibold text-[#F2EFE8]">Dean&rsquo;s List</span>
+              <span class="block text-sm text-[#B9B5AC]">Greater than 3.5 Semester GPA · Spring 2021, Fall 2021, Spring 2022</span>
+            </li>
+            <li>
+              <span class="font-semibold text-[#F2EFE8]">Florida Bright Futures Academic Scholar</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Additional Information / Certifications -->
+        <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/55 p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="label-caps text-xs sm:text-sm text-[#45B8FF] print-accent">Additional Information · Certifications</h3>
+            <span class="label-caps text-[10px] text-[#D8323F] print-red-accent">Credentials</span>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-[#F2EFE8]/95">
+            <li class="flex items-start gap-2.5 border-b hairline-divider pb-2">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#1E9BFF] shrink-0"></span>
+              <span>Certified Clinical Medical Assistant</span>
+            </li>
+            <li class="flex items-start gap-2.5 border-b hairline-divider pb-2">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#1E9BFF] shrink-0"></span>
+              <span>Bioutility Biotechnician Assistant Certified</span>
+            </li>
+            <li class="flex items-start gap-2.5 border-b hairline-divider pb-2">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#1E9BFF] shrink-0"></span>
+              <span>CITI Program Human Subjects Research</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#1E9BFF] shrink-0"></span>
+              <span>PhiDE Equity Journey E-Certificate</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer data-bg-img="bg-Follow.jpg" class="border-t hairline-divider bg-[#050608]/75 backdrop-blur-md py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#B9B5AC]">
+      <div>
+        <span class="label-caps text-xs text-[#F2EFE8]">Garrett Ludescher</span>
+        <span class="mx-2">·</span>
+        <span>M.D. Candidate, Class of 2029 · Drexel University College of Medicine</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="mailto:gjl48@drexel.edu" class="hover:text-[#45B8FF] transition-colors">gjl48@drexel.edu</a>
+        <span>·</span>
+        <a href="tel:+18138308593" class="hover:text-[#45B8FF] transition-colors">(813) 830 8593</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Add / Edit Digital Portfolio Project or Post -->
+  <div
+    id="portfolioModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="portfolioModalTitle"
+    class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto no-print"
+  >
+    <div class="w-full max-w-xl rounded-[28px] border border-white/25 bg-[#0A0C10]/95 shadow-[0_28px_80px_rgba(0,0,0,0.85)] p-6 sm:p-8 space-y-5 my-auto">
+      <div class="flex items-start justify-between gap-4 border-b hairline-divider pb-4">
+        <div>
+          <span class="label-caps text-xs text-[#45B8FF]">Digital Portfolio Manager</span>
+          <h3 id="portfolioModalTitle" class="font-display font-bold text-2xl sm:text-3xl text-[#F2EFE8] mt-0.5">
+            Add Portfolio Project or Post
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="closePortfolioModalBtn"
+          aria-label="Close modal"
+          class="chip-ghost label-caps text-xs px-3 py-1.5 rounded-full cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+
+      <form id="portfolioForm" class="space-y-4">
+        <input type="hidden" id="portfolioItemId" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pfCategory" class="block label-caps text-[11px] text-[#B9B5AC] mb-1.5">Category</label>
+            <select
+              id="pfCategory"
+              required
+              class="w-full rounded-2xl bg-[#050608] border border-white/20 focus:border-[#1E9BFF] focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-[#F2EFE8]"
+            >
+              <option value="anki">Anki Add-on</option>
+              <option value="content">Medical Content &amp; Reel</option>
+              <option value="tools">Code &amp; Study Tool</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pfBadge" class="block label-caps text-[11px] text-[#B9B5AC] mb-1.5">Stack / Platform Badge</label>
+            <input
+              type="text"
+              id="pfBadge"
+              required
+              placeholder="e.g., Anki 24.x · Python / PyQt6"
+              class="w-full rounded-2xl bg-[#050608] border border-white/20 focus:border-[#1E9BFF] focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-[#F2EFE8] placeholder-[#B9B5AC]/50"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="pfTitle" class="block label-caps text-[11px] text-[#B9B5AC] mb-1.5">Project or Content Title</label>
+          <input
+            type="text"
+            id="pfTitle"
+            required
+            placeholder="e.g., High-Yield Pharmacology Auto-Tagger Add-on"
+            class="w-full rounded-2xl bg-[#050608] border border-white/20 focus:border-[#1E9BFF] focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-[#F2EFE8] placeholder-[#B9B5AC]/50"
+          />
+        </div>
+
+        <div>
+          <label for="pfDescription" class="block label-caps text-[11px] text-[#B9B5AC] mb-1.5">Description &amp; Highlights</label>
+          <textarea
+            id="pfDescription"
+            rows="3"
+            required
+            placeholder="Describe what it does, how it helps medical students, or key features..."
+            class="w-full rounded-2xl bg-[#050608] border border-white/20 focus:border-[#1E9BFF] focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-[#F2EFE8] placeholder-[#B9B5AC]/50"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pfUrl" class="block label-caps text-[11px] text-[#B9B5AC] mb-1.5">Link URL (AnkiWeb, GitHub, IG, YT)</label>
+            <input
+              type="url"
+              id="pfUrl"
+              placeholder="https://ankiweb.net/shared/info/..."
+              class="w-full rounded-2xl bg-[#050608] border border-white/20 focus:border-[#1E9BFF] focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-[#F2EFE8] placeholder-[#B9B5AC]/50"
+            />
+          </div>
+
+          <div>
+            <label for="pfLinkLabel" class="block label-caps text-[11px] text-[#B9B5AC] mb-1.5">Button Label</label>
+            <input
+              type="text"
+              id="pfLinkLabel"
+              placeholder="e.g., View on AnkiWeb"
+              class="w-full rounded-2xl bg-[#050608] border border-white/20 focus:border-[#1E9BFF] focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-[#F2EFE8] placeholder-[#B9B5AC]/50"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="pfThumb" class="block label-caps text-[11px] text-[#B9B5AC] mb-1.5">Preview Image Filename or URL (Optional)</label>
+          <input
+            type="text"
+            id="pfThumb"
+            placeholder="e.g., aspirin.jpg or https://..."
+            class="w-full rounded-2xl bg-[#050608] border border-white/20 focus:border-[#1E9BFF] focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-[#F2EFE8] placeholder-[#B9B5AC]/50"
+          />
+        </div>
+
+        <div class="pt-3 border-t hairline-divider flex flex-wrap items-center justify-end gap-3">
+          <button
+            type="button"
+            id="cancelPortfolioModalBtn"
+            class="chip-ghost label-caps text-xs px-4 py-2.5 rounded-full cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="chip-blue label-caps text-xs font-semibold px-5 py-2.5 rounded-full cursor-pointer"
+          >
+            Save to Portfolio
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * EDITABLE DIGITAL PORTFOLIO DATA ARRAY
+     * You can edit these items directly in index.html at any time, or add new
+     * entries in the browser and click "Copy Config" to paste them right here.
+     * =========================================================================
+     */
+    const DEFAULT_PORTFOLIO_ITEMS = [
+      {
+        id: 'medstudentbites-reels',
+        category: 'content',
+        badge: 'Instagram Reels · 3D & Motion',
+        title: 'medstudentbites — Visual Pharmacology & ACLS Reels',
+        description:
+          'Short-form medical education series breaking down high-yield mechanisms—including Aspirin COX-1/2 acetylation, Epinephrine & ACLS arrest protocols, and PDE5 pharmacology—pairings 3D molecular visuals with Dark Academia Glass typography.',
+        url: '#portfolio',
+        linkLabel: 'Featured Series',
+        featuredReels: true,
+        tags: ['Pharmacology', 'ACLS', 'Medical Education', 'Motion Graphics']
+      },
+      {
+        id: 'anki-addon-template',
+        category: 'anki',
+        badge: 'Anki 24.x · Python / PyQt6',
+        title: 'Custom Anki Desktop Add-on (MS2 Study Workflow)',
+        description:
+          'Custom Python & PyQt6 Anki add-on built to streamline medical school flashcard review, rapid clinical vignette tagging, and high-yield deck organization. Click Edit on this card to drop in your AnkiWeb code or GitHub repo link.',
+        url: '',
+        linkLabel: 'AnkiWeb / GitHub Slot',
+        thumb: '',
+        tags: ['Anki Add-on', 'Python', 'Spaced Repetition', 'USMLE Step 1']
+      },
+      {
+        id: 'specialty-data-visuals',
+        category: 'content',
+        badge: 'HTML/CSS Motion · Data Viz',
+        title: 'Residency Match & Specialty Compensation Motion Cards',
+        description:
+          'Animated data-storytelling slides translating NRMP residency match competitiveness and longitudinal physician specialty compensation trajectories into clean, scannable glass cards.',
+        url: '',
+        linkLabel: 'Motion Graphic Case Study',
+        thumb: '',
+        tags: ['Data Visualization', 'NRMP Match', 'Medical Student Media']
+      },
+      {
+        id: 'local-ai-media-sorter',
+        category: 'tools',
+        badge: 'Python · PowerShell · Local LLM',
+        title: 'Offline Vision & Media Archive Organizer',
+        description:
+          'Local Windows automation utility combining Python and Ollama vision-language models to inspect, classify, and organize visual assets and study screenshots completely offline without cloud uploads.',
+        url: '',
+        linkLabel: 'Local Automation Tool',
+        thumb: '',
+        tags: ['Python', 'Ollama', 'Automation', 'Privacy-First']
+      }
+    ];
+
+    /**
+     * Asset Loader with Safe Fallbacks
+     * Probes fluted-glass background images (bg-Main.jpg, bg-Profile.jpg, bg-Menu.jpg,
+     * bg-Loans.jpg, bg-Sponsors.jpg, bg-Disclaimer.jpg, bg-Follow.jpg) and pfp-cutout.png.
+     * If a relative image is unavailable or fails to load, it quietly falls back to the built-in
+     * vector/CSS fluted-glass anatomy backdrop without broken image icons.
+     */
+    (function initAssetFallbacks() {
+      const candidates = [
+        'bg-Main.jpg',
+        'images/backgrounds/bg-Main.jpg',
+        'bg-Profile.jpg',
+        'images/backgrounds/bg-Profile.jpg',
+        'bg-Menu.jpg',
+        'bg-Loans.jpg',
+        'bg-Sponsors.jpg',
+        'bg-Disclaimer.jpg',
+        'bg-Follow.jpg'
+      ];
+
+      const bgLayer = document.getElementById('flutedBgPhoto');
+      if (bgLayer) {
+        let index = 0;
+        const tryNextBg = () => {
+          if (index >= candidates.length) {
+            bgLayer.classList.remove('is-loaded');
+            return;
+          }
+          const src = candidates[index++];
+          const probe = new Image();
+          probe.onload = () => {
+            bgLayer.style.backgroundImage = `url("${src}")`;
+            bgLayer.classList.add('is-loaded');
+          };
+          probe.onerror = tryNextBg;
+          probe.src = src;
+        };
+        tryNextBg();
+      }
+
+      const pfpImg = document.getElementById('pfpCutoutImg');
+      const pfpWrap = document.getElementById('pfpPortraitWrap');
+      if (pfpImg && pfpWrap) {
+        const pfpSources = ['pfp-cutout.png', 'images/assets/pfp-cutout.png'];
+        let pfpIdx = 0;
+        const tryNextPfp = () => {
+          if (pfpIdx >= pfpSources.length) {
+            pfpWrap.classList.add('hidden');
+            pfpWrap.classList.remove('flex');
+            return;
+          }
+          const src = pfpSources[pfpIdx++];
+          const testImg = new Image();
+          testImg.onload = () => {
+            pfpImg.src = src;
+            pfpWrap.classList.remove('hidden');
+            pfpWrap.classList.add('flex');
+          };
+          testImg.onerror = tryNextPfp;
+          testImg.src = src;
+        };
+        tryNextPfp();
+      }
+    })();
+
+    /**
+     * Decrypt Glyph Animation Controller
+     * Scrambles characters briefly with dark-academia/red glyphs before resolving to target text.
+     * Respects prefers-reduced-motion.
+     */
+    (function initDecryptController() {
+      const GLYPHS = ['#', '%', '&', '@', 'Δ', 'Σ', 'Ω', 'Ψ', '§', '¶', '*', '+'];
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function runDecryptOnElement(el, options = {}) {
+        if (!el) return;
+        const originalText = el.getAttribute('data-decrypt') || el.textContent.trim();
+        if (!originalText) return;
+
+        if (prefersReducedMotion()) {
+          el.textContent = originalText;
+          return;
+        }
+
+        // Clear any running interval on this element
+        if (el._decryptTimer) {
+          clearInterval(el._decryptTimer);
+          el._decryptTimer = null;
+        }
+
+        const stepMs = options.stepMs || 28;
+        const staggerPerChar = options.staggerPerChar || 22;
+        const scrambleDuration = options.scrambleDuration || 190;
+        const startDelay = options.startDelay || 0;
+
+        const chars = Array.from(originalText);
+        const startTime = performance.now() + startDelay;
+
+        // Build span structure
+        el.innerHTML = '';
+        const spans = chars.map((ch) => {
+          const span = document.createElement('span');
+          span.className = 'decrypt-char';
+          if (ch === ' ') {
+            span.innerHTML = '&nbsp;';
+            span.style.width = '0.28em';
+          } else {
+            span.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            span.classList.add('scrambling');
+          }
+          return { span, target: ch, isSpace: ch === ' ' };
+        });
+
+        spans.forEach(({ span }) => el.appendChild(span));
+
+        el._decryptTimer = setInterval(() => {
+          const now = performance.now();
+          let allResolved = true;
+
+          spans.forEach((item, idx) => {
+            if (item.isSpace) return;
+            const charStart = startTime + idx * staggerPerChar;
+            const charEnd = charStart + scrambleDuration;
+
+            if (now < charStart) {
+              allResolved = false;
+              item.span.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+              item.span.classList.add('scrambling');
+            } else if (now >= charEnd) {
+              item.span.textContent = item.target;
+              item.span.classList.remove('scrambling');
+            } else {
+              allResolved = false;
+              item.span.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+              item.span.classList.add('scrambling');
+            }
+          });
+
+          if (allResolved) {
+            clearInterval(el._decryptTimer);
+            el._decryptTimer = null;
+            el.textContent = originalText;
+          }
+        }, stepMs);
+      }
+
+      function triggerAllHeadings(isReplay = false) {
+        const hero = document.getElementById('heroTitle');
+        if (hero) {
+          runDecryptOnElement(hero, {
+            stepMs: 26,
+            staggerPerChar: 24,
+            scrambleDuration: 210,
+            startDelay: isReplay ? 0 : 80
+          });
+        }
+
+        const sectionHeadings = Array.from(document.querySelectorAll('.cv-heading'));
+        if (isReplay) {
+          sectionHeadings.forEach((heading, index) => {
+            runDecryptOnElement(heading, {
+              stepMs: 28,
+              staggerPerChar: 14,
+              scrambleDuration: 170,
+              startDelay: index * 70
+            });
+          });
+        } else if ('IntersectionObserver' in window) {
+          const seen = new WeakSet();
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting && !seen.has(entry.target)) {
+                  seen.add(entry.target);
+                  runDecryptOnElement(entry.target, {
+                    stepMs: 28,
+                    staggerPerChar: 14,
+                    scrambleDuration: 170,
+                    startDelay: 40
+                  });
+                }
+              });
+            },
+            { threshold: 0.15 }
+          );
+          sectionHeadings.forEach((h) => observer.observe(h));
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        triggerAllHeadings(false);
+        const replayBtn = document.getElementById('replayDecryptBtn');
+        if (replayBtn) {
+          replayBtn.addEventListener('click', () => triggerAllHeadings(true));
+        }
+      });
+    })();
+
+    /**
+     * Interactive Category Filter & Keyword Search
+     */
+    (function initFilterAndSearch() {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"][data-filter]'));
+      const sections = Array.from(document.querySelectorAll('.cv-section'));
+      const searchInput = document.getElementById('cvSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const resetAllFiltersBtn = document.getElementById('resetAllFiltersBtn');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+      const emptyState = document.getElementById('emptyFilterState');
+      const summaryText = document.getElementById('filterSummaryText');
+
+      let activeCategory = 'all';
+      let searchQuery = '';
+
+      function applyFilters() {
+        const normalizedQuery = searchQuery.trim().toLowerCase();
+        let visibleSectionsCount = 0;
+        let visibleItemsCount = 0;
+
+        sections.forEach((section) => {
+          const cat = section.getAttribute('data-category');
+          const categoryMatches = activeCategory === 'all' || cat === activeCategory;
+          const items = Array.from(section.querySelectorAll('.cv-item'));
+
+          if (!categoryMatches) {
+            section.classList.add('hidden');
+            return;
+          }
+
+          let sectionHasVisibleItem = false;
+
+          if (!normalizedQuery) {
+            items.forEach((item) => item.classList.remove('hidden'));
+            sectionHasVisibleItem = true;
+            visibleItemsCount += items.length;
+          } else {
+            const sectionHeaderText = (section.querySelector('h2')?.textContent || '').toLowerCase();
+            let matchedItemInSection = 0;
+
+            items.forEach((item) => {
+              const text = item.textContent.toLowerCase();
+              if (text.includes(normalizedQuery)) {
+                item.classList.remove('hidden');
+                matchedItemInSection += 1;
+              } else {
+                item.classList.add('hidden');
+              }
+            });
+
+            if (matchedItemInSection > 0) {
+              sectionHasVisibleItem = true;
+              visibleItemsCount += matchedItemInSection;
+            } else if (sectionHeaderText.includes(normalizedQuery)) {
+              items.forEach((item) => item.classList.remove('hidden'));
+              sectionHasVisibleItem = true;
+              visibleItemsCount += items.length;
+            }
+          }
+
+          if (sectionHasVisibleItem) {
+            section.classList.remove('hidden');
+            visibleSectionsCount += 1;
+          } else {
+            section.classList.add('hidden');
+          }
+        });
+
+        tabs.forEach((tab) => {
+          const isSelected = tab.getAttribute('data-filter') === activeCategory;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.classList.toggle('active-tab', isSelected);
+        });
+
+        if (clearSearchBtn) {
+          clearSearchBtn.classList.toggle('hidden', normalizedQuery.length === 0);
+        }
+
+        const isFiltered = activeCategory !== 'all' || normalizedQuery.length > 0;
+        if (resetAllFiltersBtn) {
+          resetAllFiltersBtn.classList.toggle('hidden', !isFiltered);
+        }
+
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visibleSectionsCount > 0);
+        }
+
+        if (summaryText) {
+          if (!isFiltered) {
+            summaryText.textContent = 'Showing all CV sections';
+          } else if (visibleSectionsCount === 0) {
+            summaryText.textContent = `0 matches for "${searchQuery.trim()}"`;
+          } else {
+            const catLabel = tabs.find((t) => t.getAttribute('data-filter') === activeCategory)?.textContent.trim() || activeCategory;
+            const qLabel = normalizedQuery ? ` matching "${searchQuery.trim()}"` : '';
+            summaryText.textContent = `Showing ${visibleSectionsCount} section(s) · ${visibleItemsCount} entry/entries in ${catLabel}${qLabel}`;
+          }
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.getAttribute('data-filter') || 'all';
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value || '';
+          applyFilters();
+        });
+      }
+
+      function resetFilters() {
+        activeCategory = 'all';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        applyFilters();
+      }
+
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', () => {
+          searchQuery = '';
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+          }
+          applyFilters();
+        });
+      }
+
+      if (resetAllFiltersBtn) resetAllFiltersBtn.addEventListener('click', resetFilters);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetFilters);
+
+      // Expose refresh hook so adding/editing a portfolio item updates search results immediately
+      window.refreshGlobalCvFilters = applyFilters;
+    })();
+
+    /**
+     * Digital Portfolio Renderer, Sub-Category Filter, LocalStorage Persistence & Export
+     */
+    (function initDigitalPortfolio() {
+      const STORAGE_KEY = 'gl_digital_portfolio_v1';
+      const grid = document.getElementById('portfolioGrid');
+      const subtabs = Array.from(document.querySelectorAll('.portfolio-subtab'));
+      const modal = document.getElementById('portfolioModal');
+      const modalTitle = document.getElementById('portfolioModalTitle');
+      const form = document.getElementById('portfolioForm');
+      const openAddBtn = document.getElementById('openAddPortfolioModalBtn');
+      const closeModalBtn = document.getElementById('closePortfolioModalBtn');
+      const cancelModalBtn = document.getElementById('cancelPortfolioModalBtn');
+      const exportBtn = document.getElementById('exportPortfolioConfigBtn');
+      const feedbackEl = document.getElementById('portfolioActionFeedback');
+
+      let activeSubFilter = 'all';
+
+      function loadItems() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          // Ignore storage read errors and use defaults
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO_ITEMS));
+      }
+
+      let items = loadItems();
+
+      function saveItems() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (err) {
+          // Ignore storage write errors
+        }
+      }
+
+      function showPortfolioFeedback(msg) {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = msg;
+        setTimeout(() => {
+          if (feedbackEl.textContent === msg) feedbackEl.textContent = '';
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getCategoryMeta(cat) {
+        if (cat === 'anki') {
+          return { label: 'Anki Add-on', chipClass: 'chip-blue' };
+        }
+        if (cat === 'content') {
+          return { label: 'Medical Content & Reel', chipClass: 'chip-red' };
+        }
+        return { label: 'Code & Study Tool', chipClass: 'chip-blue' };
+      }
+
+      function updateSubtabCounts() {
+        const counts = {
+          all: items.length,
+          anki: items.filter((i) => i.category === 'anki').length,
+          content: items.filter((i) => i.category === 'content').length,
+          tools: items.filter((i) => i.category === 'tools').length
+        };
+        subtabs.forEach((btn) => {
+          const f = btn.getAttribute('data-portfolio-filter');
+          if (f === 'all') btn.textContent = `All Builds (${counts.all})`;
+          if (f === 'anki') btn.textContent = `Anki Add-ons (${counts.anki})`;
+          if (f === 'content') btn.textContent = `Medical Content & Reels (${counts.content})`;
+          if (f === 'tools') btn.textContent = `Code & Study Tools (${counts.tools})`;
+        });
+      }
+
+      function renderFannedReelsVisual() {
+        return `
+          <div class="fanned-reel-stage my-2 rounded-2xl border hairline-divider bg-[#050608]/70 px-3 overflow-hidden" aria-label="Preview of medstudentbites medical reels">
+            <!-- Left Reel: Epinephrine -->
+            <div class="reel-card-mini left bg-gradient-to-b from-[#1a0b12] via-[#0d111a] to-[#050608]">
+              <img
+                src="epi.jpg"
+                alt="Hit Respawn Push Epi reel preview"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-2 text-center">
+                <span class="block text-[9px] label-caps text-[#45B8FF] leading-tight">ACLS · Epi</span>
+              </div>
+            </div>
+
+            <!-- Center Reel: Aspirin -->
+            <div class="reel-card-mini center bg-gradient-to-b from-[#5d0c14] via-[#2b070c] to-[#050608]">
+              <img
+                src="aspirin.jpg"
+                alt="How Aspirin Works reel preview"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-2 text-center">
+                <span class="block text-[9px] label-caps text-[#F2EFE8] leading-tight">COX-1/2 · Aspirin</span>
+              </div>
+            </div>
+
+            <!-- Right Reel: Viagra / PDE5 -->
+            <div class="reel-card-mini right bg-gradient-to-b from-[#0b132b] via-[#080d1d] to-[#050608]">
+              <img
+                src="viagra.jpg"
+                alt="How Viagra Works mechanism reel preview"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-2 text-center">
+                <span class="block text-[9px] label-caps text-[#45B8FF] leading-tight">PDE5 · cGMP</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPortfolio() {
+        if (!grid) return;
+        updateSubtabCounts();
+
+        const filtered =
+          activeSubFilter === 'all'
+            ? items
+            : items.filter((item) => item.category === activeSubFilter);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full rounded-3xl border hairline-divider bg-[#050608]/50 p-8 text-center space-y-2">
+              <span class="label-caps text-xs text-[#45B8FF]">Empty Category</span>
+              <p class="font-display text-2xl text-[#F2EFE8]">No entries in this portfolio tab yet.</p>
+              <p class="text-sm text-[#B9B5AC]">Click &ldquo;Add Project / Post&rdquo; above to showcase your work here.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((item) => {
+            const meta = getCategoryMeta(item.category);
+            const hasValidLink = item.url && item.url !== '#portfolio';
+            const tagsHtml = Array.isArray(item.tags) && item.tags.length
+              ? `<div class="flex flex-wrap gap-1.5 pt-1">
+                  ${item.tags
+                    .map(
+                      (t) =>
+                        `<span class="text-[11px] px-2.5 py-0.5 rounded-full border hairline-divider bg-[#050608]/60 text-[#B9B5AC]">${escapeHtml(t)}</span>`
+                    )
+                    .join('')}
+                </div>`
+              : '';
+
+            const visualPreviewHtml = item.featuredReels
+              ? renderFannedReelsVisual()
+              : item.thumb
+              ? `<div class="my-2 rounded-2xl border hairline-divider bg-[#050608]/70 overflow-hidden h-44">
+                   <img
+                     src="${escapeHtml(item.thumb)}"
+                     alt="${escapeHtml(item.title)} preview"
+                     onerror="this.parentElement.style.display='none'"
+                     class="w-full h-full object-cover"
+                   />
+                 </div>`
+              : '';
+
+            return `
+              <article class="cv-item rounded-3xl border hairline-divider bg-[#050608]/50 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="${meta.chipClass} label-caps text-[10px] font-semibold px-3 py-1 rounded-full">
+                      ${escapeHtml(meta.label)}
+                    </span>
+                    <span class="text-xs text-[#45B8FF] font-medium print-accent">
+                      ${escapeHtml(item.badge)}
+                    </span>
+                  </div>
+
+                  <h3 class="font-display font-bold text-2xl text-[#F2EFE8] leading-snug">
+                    ${escapeHtml(item.title)}
+                  </h3>
+
+                  ${visualPreviewHtml}
+
+                  <p class="text-sm sm:text-base text-[#B9B5AC] leading-relaxed">
+                    ${escapeHtml(item.description)}
+                  </p>
+
+                  ${tagsHtml}
+                </div>
+
+                <div class="pt-3 border-t hairline-divider flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    ${
+                      hasValidLink
+                        ? `<a
+                             href="${escapeHtml(item.url)}"
+                             target="_blank"
+                             rel="noopener noreferrer"
+                             class="inline-flex items-center gap-1.5 text-sm font-medium text-[#45B8FF] hover:text-[#F2EFE8] transition-colors"
+                           >
+                             <span>${escapeHtml(item.linkLabel || 'Open Project')}</span>
+                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                               <polyline points="15 3 21 3 21 9" />
+                               <line x1="10" y1="14" x2="21" y2="3" />
+                             </svg>
+                           </a>`
+                        : `<span class="label-caps text-[11px] text-[#B9B5AC]/80">${escapeHtml(
+                            item.linkLabel || 'Ready to Link'
+                          )}</span>`
+                    }
+                  </div>
+
+                  <div class="flex items-center gap-2 no-print">
+                    <button
+                      type="button"
+                      data-edit-id="${escapeHtml(item.id)}"
+                      class="label-caps text-[11px] px-2.5 py-1 rounded-full border hairline-divider text-[#B9B5AC] hover:text-[#F2EFE8] hover:border-[#45B8FF] transition-colors cursor-pointer"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      data-delete-id="${escapeHtml(item.id)}"
+                      class="label-caps text-[11px] px-2.5 py-1 rounded-full border hairline-divider text-[#D8323F] hover:bg-[#B3121E] hover:text-[#F2EFE8] transition-colors cursor-pointer"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        if (typeof window.refreshGlobalCvFilters === 'function') {
+          window.refreshGlobalCvFilters();
+        }
+      }
+
+      // Sub-tab filtering
+      subtabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeSubFilter = tab.getAttribute('data-portfolio-filter') || 'all';
+          subtabs.forEach((t) =>
+            t.classList.toggle('active-tab', t.getAttribute('data-portfolio-filter') === activeSubFilter)
+          );
+          renderPortfolio();
+        });
+      });
+
+      // Modal open / close helpers
+      function openModal(itemToEdit = null) {
+        if (!modal || !form) return;
+        form.reset();
+        document.getElementById('portfolioItemId').value = itemToEdit ? itemToEdit.id : '';
+        if (itemToEdit) {
+          modalTitle.textContent = 'Edit Portfolio Entry';
+          document.getElementById('pfCategory').value = itemToEdit.category || 'anki';
+          document.getElementById('pfBadge').value = itemToEdit.badge || '';
+          document.getElementById('pfTitle').value = itemToEdit.title || '';
+          document.getElementById('pfDescription').value = itemToEdit.description || '';
+          document.getElementById('pfUrl').value =
+            itemToEdit.url && itemToEdit.url !== '#portfolio' ? itemToEdit.url : '';
+          document.getElementById('pfLinkLabel').value = itemToEdit.linkLabel || '';
+          document.getElementById('pfThumb').value = itemToEdit.thumb || '';
+        } else {
+          modalTitle.textContent = 'Add Portfolio Project or Post';
+        }
+        modal.classList.remove('hidden');
+        document.getElementById('pfTitle').focus();
+      }
+
+      function closeModal() {
+        if (modal) modal.classList.add('hidden');
+      }
+
+      if (openAddBtn) openAddBtn.addEventListener('click', () => openModal(null));
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      // Handle form save (add or update)
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const existingId = document.getElementById('portfolioItemId').value.trim();
+          const category = document.getElementById('pfCategory').value;
+          const badge = document.getElementById('pfBadge').value.trim();
+          const title = document.getElementById('pfTitle').value.trim();
+          const description = document.getElementById('pfDescription').value.trim();
+          const url = document.getElementById('pfUrl').value.trim();
+          const linkLabel =
+            document.getElementById('pfLinkLabel').value.trim() ||
+            (category === 'anki' ? 'View Add-on' : 'View Content');
+          const thumb = document.getElementById('pfThumb').value.trim();
+
+          if (existingId) {
+            const idx = items.findIndex((i) => i.id === existingId);
+            if (idx !== -1) {
+              items[idx] = {
+                ...items[idx],
+                category,
+                badge,
+                title,
+                description,
+                url,
+                linkLabel,
+                thumb
+              };
+              showPortfolioFeedback('Updated portfolio entry.');
+            }
+          } else {
+            items.unshift({
+              id: 'custom-' + Date.now(),
+              category,
+              badge,
+              title,
+              description,
+              url,
+              linkLabel,
+              thumb,
+              tags: []
+            });
+            showPortfolioFeedback('Added new entry to Digital Portfolio.');
+          }
+
+          saveItems();
+          renderPortfolio();
+          closeModal();
+        });
+      }
+
+      // Edit / Remove delegation on portfolio grid
+      if (grid) {
+        grid.addEventListener('click', (e) => {
+          const editBtn = e.target.closest('[data-edit-id]');
+          if (editBtn) {
+            const id = editBtn.getAttribute('data-edit-id');
+            const found = items.find((i) => i.id === id);
+            if (found) openModal(found);
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-id]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-delete-id');
+            items = items.filter((i) => i.id !== id);
+            saveItems();
+            renderPortfolio();
+            showPortfolioFeedback('Removed entry from portfolio.');
+          }
+        });
+      }
+
+      // Copy JS Config array to clipboard for permanent static deployment
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          const configSnippet = `const DEFAULT_PORTFOLIO_ITEMS = ${JSON.stringify(items, null, 2)};`;
+          const onCopied = () =>
+            showPortfolioFeedback('Copied DEFAULT_PORTFOLIO_ITEMS JS config to clipboard!');
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(configSnippet).then(onCopied).catch(() => {
+              const temp = document.createElement('textarea');
+              temp.value = configSnippet;
+              temp.style.position = 'fixed';
+              temp.style.left = '-9999px';
+              document.body.appendChild(temp);
+              temp.select();
+              try {
+                document.execCommand('copy');
+              } catch (err) {}
+              document.body.removeChild(temp);
+              onCopied();
+            });
+          }
+        });
+      }
+
+      renderPortfolio();
+    })();
+
+    /**
+     * Print / Save CV & Copy Email Utilities
+     */
+    (function initActions() {
+      const printBtn = document.getElementById('printCvBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          document.querySelectorAll('.cv-section, .cv-item').forEach((el) => el.classList.remove('hidden'));
+          const emptyState = document.getElementById('emptyFilterState');
+          if (emptyState) emptyState.classList.add('hidden');
+          window.print();
+        });
+      }
+
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const feedback = document.getElementById('copyFeedback');
+      if (copyBtn && feedback) {
+        copyBtn.addEventListener('click', () => {
+          const email = 'gjl48@drexel.edu';
+          const showCopied = () => {
+            feedback.textContent = 'Copied gjl48@drexel.edu';
+            setTimeout(() => {
+              feedback.textContent = '';
+            }, 2400);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(showCopied).catch(() => {
+              fallbackCopy(email);
+              showCopied();
+            });
+          } else {
+            fallbackCopy(email);
+            showCopied();
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // Ignore clipboard fallback error
+        }
+        document.body.removeChild(temp);
+      }
+    })();
+  </script>
+</body>
+</html>
