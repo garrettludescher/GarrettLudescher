@@ -1,0 +1,81 @@
+body{margin:0}
+a{color:#45B8FF}
+a:hover{color:#F2EFE8}
+@keyframes type{from{clip-path:inset(-10% 100% -10% 0)}
+to{clip-path:inset(-10% -4% -10% 0)}
+}
+@keyframes caret{50%{border-color:transparent}
+}
+@keyframes tilt{0%,100%{transform:perspective(1400px) rotateX(3.5deg) rotateY(-4.5deg) translateY(0)}
+50%{transform:perspective(1400px) rotateX(-2.5deg) rotateY(4.5deg) translateY(-6px)}
+}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}
+50%{transform:translate(50px,-40px) scale(1.12)}
+}
+@keyframes shine{0%{transform:translateX(-130%) skewX(-20deg)}
+60%,100%{transform:translateX(260%) skewX(-20deg)}
+}
+.tl{display:inline-block;clip-path:inset(-10% 100% -10% 0);animation:type 1s steps(16,end) forwards}
+.tl.caret{border-right:5px solid #1E9BFF;padding-right:10px;animation:type 1s steps(16,end) forwards,caret .8s step-end infinite}
+.glass{position:relative;overflow:hidden;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);animation:tilt 8s ease-in-out infinite}
+.glass::after{content:'';position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:shine 5s ease-in-out 2s infinite;pointer-events:none}
+.float{animation:tilt 9s ease-in-out infinite}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;animation:drift 14s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.glass,.float,.blob,.glass::after{animation:none}
+.tl{animation:none;clip-path:none}
+}
+.fluted h1,.fluted p,.fluted span,.fluted div{text-shadow:0 0 16px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.85)}
+.fluted{background:#050608 url(images/backgrounds/bg-Profile.jpg) center/cover no-repeat}
+@keyframes scr0{0%{content:"}
+"}
+16%{content:"Δ"}
+32%{content:"1"}
+48%{content:"¶"}
+64%{content:"]"}
+80%{content:"Σ"}
+100%{content:""}
+}
+@keyframes scr1{0%{content:"+"}
+16%{content:"*"}
+32%{content:"]"}
+48%{content:"["}
+64%{content:"Ψ"}
+80%{content:"Ω"}
+100%{content:""}
+}
+@keyframes scr2{0%{content:"*"}
+16%{content:"@"}
+32%{content:"}
+"}
+48%{content:"/"}
+64%{content:"$"}
+80%{content:"&"}
+100%{content:""}
+}
+@keyframes scr3{0%{content:"Δ"}
+16%{content:"¶"}
+32%{content:"Ψ"}
+48%{content:"%"}
+64%{content:"Ω"}
+80%{content:">"}
+100%{content:""}
+}
+.dc{position:relative;display:inline-block;animation:dchide var(--r) linear}
+@keyframes dchide{from,to{-webkit-text-fill-color:transparent;text-shadow:none}
+}
+.dc::after{content:'';position:absolute;left:0;top:0;width:100%;text-align:center;-webkit-text-fill-color:#D8323F;color:#D8323F;animation:scr0 var(--t) steps(6,end) var(--s) forwards}
+.dc:nth-child(4n+1)::after{animation-name:scr1}
+.dc:nth-child(4n+2)::after{animation-name:scr2}
+.dc:nth-child(4n+3)::after{animation-name:scr3}
+.w{display:inline-block;white-space:nowrap}
+@keyframes plane{0%,100%{transform:translate(0,0) rotate(0)}
+50%{transform:translate(10px,-10px) rotate(-6deg)}
+}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(30,155,255,0)}
+50%{box-shadow:0 0 46px rgba(30,155,255,.35)}
+}
+.plane{animation:plane 2.4s ease-in-out infinite}
+.pulse{animation:tilt 8s ease-in-out infinite,glow 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.dc{animation:none;-webkit-text-fill-color:currentColor}
+.dc::after{display:none}
+}
