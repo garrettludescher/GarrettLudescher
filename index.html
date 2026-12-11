@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Garrett Ludescher | M.D. Candidate (Class of 2029) — Portfolio &amp; CV</title>
+  <meta name="description" content="Garrett Ludescher — M.D. Candidate (Class of 2029) at Drexel University College of Medicine. CV, research, clinical experience, and digital portfolio." />
+  <meta name="theme-color" content="#050608" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050608'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231E9BFF'/%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -321,8 +324,56 @@
       -webkit-backdrop-filter: blur(12px);
     }
 
+    /* Anchor jumps land below the sticky header instead of under it */
+    section[id] {
+      scroll-margin-top: 7.5rem;
+    }
+
+    /* Balanced heading lines (avoids lone words like "ons" on their own line) */
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    /* Primary nav: active-section underline */
+    .primary-nav a {
+      position: relative;
+      padding: 0.15rem 0;
+    }
+    .primary-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: #45B8FF;
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+    .primary-nav a:hover::after,
+    .primary-nav a.is-active::after {
+      transform: scaleX(1);
+    }
+    .primary-nav a.is-active {
+      color: #F2EFE8;
+    }
+
+    /* Visible keyboard focus everywhere (several controls suppress the default outline) */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #45B8FF !important;
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
     /* Respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
+      .primary-nav a::after {
+        transition: none !important;
+      }
       .glass-card,
       .glass-card-sheen::after,
       .fluted-bg-photo,
@@ -471,7 +522,7 @@
         </span>
       </a>
 
-      <nav aria-label="Primary sections" class="hidden md:flex items-center gap-5 text-sm">
+      <nav aria-label="Primary sections" class="primary-nav hidden md:flex order-last w-full items-center justify-center gap-x-7 gap-y-1 flex-wrap text-sm border-t hairline-divider pt-2.5 -mb-0.5">
         <a href="#education" class="text-[#B9B5AC] hover:text-[#45B8FF] transition-colors">Education</a>
         <a href="#shadowing" class="text-[#B9B5AC] hover:text-[#45B8FF] transition-colors">Shadowing</a>
         <a href="#research" class="text-[#B9B5AC] hover:text-[#45B8FF] transition-colors">Research</a>
@@ -2289,6 +2340,31 @@
         }
         document.body.removeChild(temp);
       }
+    })();
+  </script>
+
+  <!-- Highlight the nav link for the section currently in view -->
+  <script>
+    (function () {
+      const links = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const sections = Array.from(byId.keys()).map((id) => document.getElementById(id)).filter(Boolean);
+      const visible = new Set();
+      const update = () => {
+        const current = sections.find((s) => visible.has(s));
+        links.forEach((a) => {
+          const on = !!current && a === byId.get(current.id);
+          a.classList.toggle('is-active', on);
+          if (on) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+        update();
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      sections.forEach((s) => io.observe(s));
     })();
   </script>
 </body>
