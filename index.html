@@ -658,8 +658,8 @@
           <div id="pfpPortraitWrap" class="hidden flex-col items-center text-center pb-3 border-b hairline-divider">
             <img
               id="pfpCutoutImg"
-              src="pfp-cutout.png"
-              alt="Garrett Ludescher clinical profile emblem"
+              src="headshot.jpg"
+              alt="Garrett Ludescher headshot"
               class="w-28 h-28 object-cover rounded-2xl pfp-mask border border-white/15 bg-[#050608]/60"
             />
           </div>
@@ -1606,7 +1606,7 @@
     /**
      * Asset Loader with Safe Fallbacks
      * Probes fluted-glass background images (bg-Main.jpg, bg-Profile.jpg, bg-Menu.jpg,
-     * bg-Loans.jpg, bg-Sponsors.jpg, bg-Disclaimer.jpg, bg-Follow.jpg) and pfp-cutout.png.
+     * bg-Loans.jpg, bg-Sponsors.jpg, bg-Disclaimer.jpg, bg-Follow.jpg) and headshot.jpg.
      * If a relative image is unavailable or fails to load, it quietly falls back to the built-in
      * vector/CSS fluted-glass anatomy backdrop without broken image icons.
      */
@@ -1646,7 +1646,7 @@
       const pfpImg = document.getElementById('pfpCutoutImg');
       const pfpWrap = document.getElementById('pfpPortraitWrap');
       if (pfpImg && pfpWrap) {
-        const pfpSources = ['pfp-cutout.png', 'images/assets/pfp-cutout.png'];
+        const pfpSources = ['headshot.jpg'];
         let pfpIdx = 0;
         const tryNextPfp = () => {
           if (pfpIdx >= pfpSources.length) {
