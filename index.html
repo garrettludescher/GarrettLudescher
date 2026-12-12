@@ -1203,7 +1203,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Digital Portfolio items">
           <button type="button" data-portfolio-filter="all" class="portfolio-subtab chip-ghost active-tab label-caps text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
-            All Builds (5)
+            All Builds (6)
           </button>
           <button type="button" data-portfolio-filter="anki" class="portfolio-subtab chip-ghost label-caps text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
             Anki Add-ons
@@ -1518,6 +1518,7 @@
           'Anki Desktop add-on that unsuspends a set number of cards per tag group each day the first time Anki opens. Per-rule card order (added, due, random cards or random notes), finish-date projections, weekday and calendar days off, catch-up for missed days, undo last batch, a tag picker built for 50,000+ tags, and sync-safe settings with automatic backup restore.',
         url: 'https://github.com/garrettludescher/Unsuspend-a-few-a-day-Anki-Add-On',
         linkLabel: 'View on GitHub',
+        extraLinks: [{ url: 'https://ankiweb.net/shared/info/2018039746', label: 'Get it on AnkiWeb' }],
         thumb: '',
         tags: ['Anki Add-on', 'Python', 'Spaced Repetition', 'USMLE Step 1']
       },
@@ -1528,10 +1529,22 @@
         title: 'Card Margins — Adjustable & Randomized Review Text Window',
         description:
           'Anki Desktop add-on that sets the width and height of the review text area as a percentage of the window, with live preview, presets, line spacing and text size controls, and rebindable shortcuts. Optional random margins give each new card a slightly different text window, an experiment informed by context-dependent memory and desirable-difficulties research, to keep attention on the content instead of a card’s shape on screen.',
-        url: 'https://ankiweb.net/shared/info/1210908941',
+        url: 'https://ankiweb.net/shared/info/1170542406',
         linkLabel: 'Get it on AnkiWeb',
         thumb: '',
         tags: ['Anki Add-on', 'Python', 'Learning Science', 'Spaced Repetition']
+      },
+      {
+        id: 'ducom-tagger-addon',
+        category: 'anki',
+        badge: 'Anki Add-on · Python',
+        title: 'DUCOM Tagger',
+        description:
+          'Anki Desktop add-on for tagging flashcards to Drexel University College of Medicine (DUCOM) coursework, published on AnkiWeb.',
+        url: 'https://ankiweb.net/shared/info/877435915',
+        linkLabel: 'Get it on AnkiWeb',
+        thumb: '',
+        tags: ['Anki Add-on', 'Python', 'Drexel Medicine']
       },
       {
         id: 'specialty-data-visuals',
@@ -2103,7 +2116,25 @@
                 </div>
 
                 <div class="pt-3 border-t hairline-divider flex flex-wrap items-center justify-between gap-2">
-                  <div>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    ${(Array.isArray(item.extraLinks) ? item.extraLinks : [])
+                      .filter((l) => l && l.url)
+                      .map(
+                        (l) => `<a
+                             href="${escapeHtml(l.url)}"
+                             target="_blank"
+                             rel="noopener noreferrer"
+                             class="inline-flex items-center gap-1.5 text-sm font-medium text-[#45B8FF] hover:text-[#F2EFE8] transition-colors"
+                           >
+                             <span>${escapeHtml(l.label || 'Open Link')}</span>
+                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                               <polyline points="15 3 21 3 21 9" />
+                               <line x1="10" y1="14" x2="21" y2="3" />
+                             </svg>
+                           </a>`
+                      )
+                      .join('')}
                     ${
                       hasValidLink
                         ? `<a
