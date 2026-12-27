@@ -267,56 +267,6 @@
       font-weight: 600;
     }
 
-    /* Fanned reel covers in Digital Portfolio */
-    .fanned-reel-stage {
-      position: relative;
-      height: 195px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      perspective: 900px;
-    }
-
-    .reel-card-mini {
-      position: absolute;
-      bottom: 8px;
-      width: 96px;
-      height: 164px;
-      border-radius: 14px;
-      border: 2.5px solid rgba(242, 239, 232, 0.88);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72);
-      overflow: hidden;
-      transform-origin: bottom center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .reel-card-mini.left {
-      transform: translateX(-54px) rotate(-13deg);
-      z-index: 1;
-    }
-
-    .reel-card-mini.center {
-      transform: translateY(-6px) rotate(0deg);
-      z-index: 3;
-    }
-
-    .reel-card-mini.right {
-      transform: translateX(54px) rotate(13deg);
-      z-index: 2;
-    }
-
-    .glass-card:hover .reel-card-mini.left {
-      transform: translateX(-64px) rotate(-16deg);
-    }
-
-    .glass-card:hover .reel-card-mini.center {
-      transform: translateY(-11px) scale(1.03);
-    }
-
-    .glass-card:hover .reel-card-mini.right {
-      transform: translateX(64px) rotate(16deg);
-    }
-
     /* Modal backdrop */
     .modal-backdrop {
       background: rgba(5, 6, 8, 0.82);
@@ -376,8 +326,7 @@
       }
       .glass-card,
       .glass-card-sheen::after,
-      .fluted-bg-photo,
-      .reel-card-mini {
+      .fluted-bg-photo {
         animation: none !important;
         transition: none !important;
       }
@@ -686,7 +635,7 @@
             </div>
             <div class="flex justify-between gap-2">
               <dt class="text-[#B9B5AC]">Digital Builds</dt>
-              <dd class="text-[#45B8FF] font-semibold text-right print-accent">Anki Add-ons &amp; Reels</dd>
+              <dd class="text-[#45B8FF] font-semibold text-right print-accent">Anki Add-ons &amp; Study Tools</dd>
             </div>
           </dl>
         </div>
@@ -1196,7 +1145,7 @@
       </div>
     </section>
 
-    <!-- 5B. DIGITAL PORTFOLIO: MEDICAL CONTENT, REELS & ANKI ADD-ONS -->
+    <!-- 5B. DIGITAL PORTFOLIO: MEDICAL CONTENT & ANKI ADD-ONS -->
     <section id="portfolio" data-category="portfolio" data-bg-img="bg-Menu.jpg" class="cv-section glass-card p-6 sm:p-9 space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b hairline-divider pb-5">
         <div>
@@ -1208,7 +1157,7 @@
             Digital Portfolio &amp; Anki Add-ons
           </h2>
           <p class="text-base sm:text-lg text-[#B9B5AC] mt-1.5 max-w-3xl">
-            Original medical education reels, motion data graphics, custom Anki Desktop add-ons, and local Python study tools.
+            Motion data graphics, custom Anki Desktop add-ons, and local Python study tools.
           </p>
         </div>
 
@@ -1245,13 +1194,13 @@
       <div class="flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Digital Portfolio items">
           <button type="button" data-portfolio-filter="all" class="portfolio-subtab chip-ghost active-tab label-caps text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
-            All Builds (6)
+            All Builds (5)
           </button>
           <button type="button" data-portfolio-filter="anki" class="portfolio-subtab chip-ghost label-caps text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
             Anki Add-ons
           </button>
           <button type="button" data-portfolio-filter="content" class="portfolio-subtab chip-ghost label-caps text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
-            Medical Content &amp; Reels
+            Medical Content
           </button>
           <button type="button" data-portfolio-filter="tools" class="portfolio-subtab chip-ghost label-caps text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
             Code &amp; Study Tools
@@ -1446,7 +1395,7 @@
               class="w-full rounded-2xl bg-[#050608] border border-white/20 focus:border-[#1E9BFF] focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-[#F2EFE8]"
             >
               <option value="anki">Anki Add-on</option>
-              <option value="content">Medical Content &amp; Reel</option>
+              <option value="content">Medical Content</option>
               <option value="tools">Code &amp; Study Tool</option>
             </select>
           </div>
@@ -1545,18 +1494,6 @@
      * =========================================================================
      */
     const DEFAULT_PORTFOLIO_ITEMS = [
-      {
-        id: 'medstudentbites-reels',
-        category: 'content',
-        badge: 'Instagram Reels · 3D & Motion',
-        title: 'medstudentbites — Visual Pharmacology & ACLS Reels',
-        description:
-          'Short-form medical education series breaking down high-yield mechanisms—including Aspirin COX-1/2 acetylation, Epinephrine & ACLS arrest protocols, and PDE5 pharmacology—pairings 3D molecular visuals with Dark Academia Glass typography.',
-        url: '#portfolio',
-        linkLabel: 'Featured Series',
-        featuredReels: true,
-        tags: ['Pharmacology', 'ACLS', 'Medical Education', 'Motion Graphics']
-      },
       {
         id: 'daily-unsuspend-addon',
         category: 'anki',
@@ -2024,7 +1961,7 @@
           return { label: 'Anki Add-on', chipClass: 'chip-blue' };
         }
         if (cat === 'content') {
-          return { label: 'Medical Content & Reel', chipClass: 'chip-red' };
+          return { label: 'Medical Content', chipClass: 'chip-red' };
         }
         return { label: 'Code & Study Tool', chipClass: 'chip-blue' };
       }
@@ -2040,54 +1977,9 @@
           const f = btn.getAttribute('data-portfolio-filter');
           if (f === 'all') btn.textContent = `All Builds (${counts.all})`;
           if (f === 'anki') btn.textContent = `Anki Add-ons (${counts.anki})`;
-          if (f === 'content') btn.textContent = `Medical Content & Reels (${counts.content})`;
+          if (f === 'content') btn.textContent = `Medical Content (${counts.content})`;
           if (f === 'tools') btn.textContent = `Code & Study Tools (${counts.tools})`;
         });
-      }
-
-      function renderFannedReelsVisual() {
-        return `
-          <div class="fanned-reel-stage my-2 rounded-2xl border hairline-divider bg-[#050608]/70 px-3 overflow-hidden" aria-label="Preview of medstudentbites medical reels">
-            <!-- Left Reel: Epinephrine -->
-            <div class="reel-card-mini left bg-gradient-to-b from-[#1a0b12] via-[#0d111a] to-[#050608]">
-              <img
-                src="epi.jpg"
-                alt="Hit Respawn Push Epi reel preview"
-                onerror="this.style.display='none'"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-2 text-center">
-                <span class="block text-[9px] label-caps text-[#45B8FF] leading-tight">ACLS · Epi</span>
-              </div>
-            </div>
-
-            <!-- Center Reel: Aspirin -->
-            <div class="reel-card-mini center bg-gradient-to-b from-[#5d0c14] via-[#2b070c] to-[#050608]">
-              <img
-                src="aspirin.jpg"
-                alt="How Aspirin Works reel preview"
-                onerror="this.style.display='none'"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-2 text-center">
-                <span class="block text-[9px] label-caps text-[#F2EFE8] leading-tight">COX-1/2 · Aspirin</span>
-              </div>
-            </div>
-
-            <!-- Right Reel: Viagra / PDE5 -->
-            <div class="reel-card-mini right bg-gradient-to-b from-[#0b132b] via-[#080d1d] to-[#050608]">
-              <img
-                src="viagra.jpg"
-                alt="How Viagra Works mechanism reel preview"
-                onerror="this.style.display='none'"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-2 text-center">
-                <span class="block text-[9px] label-caps text-[#45B8FF] leading-tight">PDE5 · cGMP</span>
-              </div>
-            </div>
-          </div>
-        `;
       }
 
       function renderPortfolio() {
@@ -2125,9 +2017,7 @@
                 </div>`
               : '';
 
-            const visualPreviewHtml = item.featuredReels
-              ? renderFannedReelsVisual()
-              : item.thumb
+            const visualPreviewHtml = item.thumb
               ? `<div class="my-2 rounded-2xl border hairline-divider bg-[#050608]/70 overflow-hidden h-44">
                    <img
                      src="${escapeHtml(item.thumb)}"
